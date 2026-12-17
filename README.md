@@ -41,3 +41,25 @@ npm i
 npm run dev
 ```
 
+## Administration et statistiques
+
+Les routes d'administration sont `/admin/login` et `/admin/dashboard`. Elles utilisent les comptes email/mot de passe de Supabase Auth. Aucun lien vers l'administration n'est ajouté au menu public.
+
+Les statistiques sont enregistrées dans MySQL. Configurez `MYSQL_URL` comme variable d'environnement serveur (jamais avec le préfixe `VITE_`), puis appliquez le schéma :
+
+```powershell
+npm run db:migrate:mysql
+```
+
+Créer ou choisir un utilisateur dans Supabase Auth, puis lui attribuer le rôle dans `app_metadata` depuis l'éditeur SQL Supabase en remplaçant l'adresse ci-dessous :
+
+```sql
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+where email = 'admin@example.com';
+```
+
+La requête doit modifier exactement un utilisateur. Déconnecter puis reconnecter ce compte pour renouveler son JWT. Le rôle `app_metadata` ne peut pas être modifié par l'utilisateur depuis le navigateur. Les lectures MySQL des statistiques sont protégées par le middleware serveur qui vérifie ce rôle; les identifiants MySQL ne sont jamais envoyés au navigateur.
+
+Les visites utilisent un identifiant aléatoire conservé au maximum 12 mois, sans IP, email ni données de formulaire. Le pays et la ville ne sont enregistrés que si l'hébergeur transmet les en-têtes géographiques Cloudflare ou Vercel; sinon ces champs restent vides.
+

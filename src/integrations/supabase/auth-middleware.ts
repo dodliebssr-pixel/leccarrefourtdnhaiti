@@ -109,3 +109,13 @@ export const requireSupabaseAuth = createMiddleware({ type: 'function' }).server
     });
   },
 );
+
+export const requireAdminAuth = createMiddleware({ type: 'function' })
+  .middleware([requireSupabaseAuth])
+  .server(async ({ next, context }) => {
+    const appMetadata = context.claims.app_metadata;
+    if (!appMetadata || typeof appMetadata !== 'object' || appMetadata.role !== 'admin') {
+      throw new Error('Forbidden: Administrator access required');
+    }
+    return next();
+  });

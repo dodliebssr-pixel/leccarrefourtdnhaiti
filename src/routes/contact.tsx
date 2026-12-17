@@ -87,7 +87,7 @@ function Contact() {
               <a href="#" className="hover:text-gold">Facebook</a>
               <a href="https://www.facebook.com/share/16CRYLuKrCJ/" target="_blank" rel="noopener noreferrer" className="hover:text-gold">Facebook 2</a>
               <a href="#" className="hover:text-gold">TikTok</a>
-              <a href={`https://wa.me/50933198844?text=${WHATSAPP_MESSAGE}`} target="_blank" rel="noopener noreferrer" className="hover:text-gold">WhatsApp</a>
+              <a href={`https://wa.me/50955334848?text=${WHATSAPP_MESSAGE}`} target="_blank" rel="noopener noreferrer" className="hover:text-gold">WhatsApp</a>
             </div>
           </Block>
         </div>

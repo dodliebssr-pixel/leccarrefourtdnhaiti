@@ -5,7 +5,7 @@ export const WHATSAPP_MESSAGE = encodeURIComponent(
 );
 
 export const PHONES = [
-  { label: "Haïti", display: "+509 3319 8844", e164: "+50933198844", wa: "50933198844" },
+  { label: "Haïti", display: "+509 5533 4848", e164: "+50955334848", wa: "50955334848" },
   { label: "Haïti", display: "+509 4075 5948", e164: "+50940755948", wa: "50940755948" },
   { label: "International", display: "+1 514 299 4965", e164: "+15142994965", wa: "15142994965" },
 ];

@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useLocation,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -14,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { WhatsAppFab } from "../components/WhatsAppFab";
+import { SiteAnalytics } from "../components/SiteAnalytics";
 
 function NotFoundComponent() {
   return (
@@ -116,14 +118,20 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isAdminRoute = useLocation({ select: (location) => location.pathname.startsWith("/admin") });
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteHeader />
-      <main className="min-h-screen w-full max-w-[100vw] overflow-x-hidden">
-        <Outlet />
-      </main>
-      <SiteFooter />
-      <WhatsAppFab />
+      {isAdminRoute ? (
+        <main className="min-h-screen w-full max-w-[100vw] overflow-x-hidden"><Outlet /></main>
+      ) : (
+        <>
+          <SiteAnalytics />
+          <SiteHeader />
+          <main className="min-h-screen w-full max-w-[100vw] overflow-x-hidden"><Outlet /></main>
+          <SiteFooter />
+          <WhatsAppFab />
+        </>
+      )}
     </QueryClientProvider>
   );
 }

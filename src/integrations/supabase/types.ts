@@ -14,13 +14,88 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      analytics_visitors: {
+        Row: { visitor_id: string; first_seen_at: string; last_seen_at: string }
+        Insert: { visitor_id: string; first_seen_at?: string; last_seen_at?: string }
+        Update: { visitor_id?: string; first_seen_at?: string; last_seen_at?: string }
+        Relationships: []
+      }
+      analytics_sessions: {
+        Row: {
+          session_id: string
+          visitor_id: string
+          started_at: string
+          last_seen_at: string
+          duration_seconds: number
+          device_type: string
+          browser: string
+          operating_system: string
+          country: string | null
+          city: string | null
+          traffic_source: string
+        }
+        Insert: {
+          session_id: string
+          visitor_id: string
+          started_at?: string
+          last_seen_at?: string
+          duration_seconds?: number
+          device_type: string
+          browser: string
+          operating_system: string
+          country?: string | null
+          city?: string | null
+          traffic_source: string
+        }
+        Update: {
+          session_id?: string
+          visitor_id?: string
+          started_at?: string
+          last_seen_at?: string
+          duration_seconds?: number
+          device_type?: string
+          browser?: string
+          operating_system?: string
+          country?: string | null
+          city?: string | null
+          traffic_source?: string
+        }
+        Relationships: []
+      }
+      analytics_page_views: {
+        Row: { id: number; session_id: string; path: string; viewed_at: string }
+        Insert: { id?: number; session_id: string; path: string; viewed_at?: string }
+        Update: { id?: number; session_id?: string; path?: string; viewed_at?: string }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      track_analytics_page_view: {
+        Args: {
+          p_visitor_id: string
+          p_session_id: string
+          p_path: string
+          p_device_type: string
+          p_browser: string
+          p_operating_system: string
+          p_traffic_source: string
+          p_elapsed_seconds?: number
+          p_country?: string | null
+          p_city?: string | null
+        }
+        Returns: undefined
+      }
+      touch_analytics_session: {
+        Args: { p_visitor_id: string; p_session_id: string; p_elapsed_seconds?: number }
+        Returns: undefined
+      }
+      get_analytics_dashboard: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

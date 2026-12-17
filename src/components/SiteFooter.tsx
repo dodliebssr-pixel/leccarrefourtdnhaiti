@@ -33,7 +33,7 @@ export function SiteFooter() {
         <div className="min-w-0">
           <p className="eyebrow !text-gold">Contact</p>
           <ul className="mt-5 space-y-3 text-sm text-ivory/80">
-            <li>Haïti · <a href="tel:+50933198844" className="hover:text-gold">+509 3319 8844</a></li>
+            <li>Haïti · <a href="tel:+50955334848" className="hover:text-gold">+509 5533 4848</a></li>
             <li>Haïti · <a href="tel:+50940755948" className="hover:text-gold">+509 4075 5948</a></li>
             <li>International · <a href="tel:+15142994965" className="hover:text-gold">+1 514 299 4965</a></li>
             <li><a href="mailto:gestionlecarrefour@yahoo.com" className="break-all hover:text-gold">gestionlecarrefour@yahoo.com</a></li>
